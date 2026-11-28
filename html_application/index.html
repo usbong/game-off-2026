@@ -236,6 +236,19 @@
 */			
 			z-index: 999999;
 		}	
+
+		.ImageStarCrowd {
+			position: absolute;
+/*
+			clip: rect(0px,32px,32px,0px);
+			visibility: hidden; 
+*/
+			clip: rect(0px,96px,96px,0px);
+			visibility: hidden; 
+
+			z-index: 999999;
+		}	
+
 		
 		.ImageDeathCountTileFrame1 {
 			position: absolute;
@@ -1295,23 +1308,16 @@
 				font-size: 32px;/*42px;*/
 				font-weight: bold;
 
-/* //edited by Mike, 20230130
-				padding: 10px;
-*/
-				/* //changed from margin */
-				/* //edited by Mike, 20230130
-				margin: 10px;
-				*/
 				padding: 0px;
 
 				visibility: hidden;
-
+/*
 				float: left;
 				text-align: left;
+*/
 
-				/* put above image tiles;
-					below step count button
-				*/
+				white-space: nowrap;
+
 				z-index: 999999; /*4;*/
 			}
 
@@ -1428,8 +1434,12 @@
 			
 			margin: 0;
 			padding: 0;
-			
+/*
 			background-color: #261912;
+*/
+
+			background-color: #120C08;
+
 			/*border: 2px dotted gray;*/
 			
 			z-index: 0;
@@ -3113,6 +3123,13 @@ var bIsHeroFacingUp=true;//false;
 	const fDefaultBoxerStartPosX=iInnerHorizontalOffset+iImageFrameWidthLarge*5;
 	const fDefaultBoxerStartPosY=iInnerVerticalOffset+iViewportMaxHeight*0.005+iImageFrameHeightLarge/2;
 
+	//added by Mike, 20261128
+	var iCurrStarCrowdImageCountMax=0;
+	var iStarCrowdAnimationCount=0;
+	const iStarCrowdAnimationCountMax=3;
+	var iStarCrowdAnimationDelayCount=0;
+	const iStarCrowdAnimationDelayCountMax=20;
+	
 
 	function executeStageTransition(iInputCurrMapLocation) {
 		//added by Mike, 20261124
@@ -6904,11 +6921,13 @@ alert((iHeroLifeBarWidth*iLifeBarWidthTotalPoints)-((iCurrHeroLife/iCurrHeroLife
 		
 		//---------------		
 
-		iTextTimeDivWidth = (textTimeDiv.clientWidth)+iTextTimeDivWidthOffset;
+		iTextTimeDivWidth = (textTimeDiv.clientWidth)*2;//+iTextTimeDivWidthOffset;
 		//iTextTimeDivWidth = "00:00".length*32; //32px font
 		
 		//textTimeDiv.style.left = iHorizontalOffset+iViewportMaxWidth-iTextTimeDivWidth*0.60+"px";
-		textTimeDiv.style.left = iHorizontalOffset+iViewportMaxWidth-iTextTimeDivWidth*1.4+"px";
+		//textTimeDiv.style.left = iHorizontalOffset+iViewportMaxWidth-iTextTimeDivWidth*1.4+"px";
+		textTimeDiv.style.left = iHorizontalOffset+(iViewportMaxWidth-iTextTimeDivWidth)+"px";
+
 		textTimeDiv.style.top= (0+iImageFrameWidthLarge*0.1)+"px";
 			
 		iStartTimeInMilliseconds=Date.now();
@@ -19605,7 +19624,7 @@ if (fDifferenceInXPos!=0) {
     
 	//edited by Mike, 20260930
 	//myCanvasContext.fillStyle = "#000000"; //black background//stage
-	myCanvasContext.fillStyle = "#261912"; 
+	myCanvasContext.fillStyle = "#261912"; //brown
 	myCanvasContext.fillRect(0, 0, iViewportMaxWidth, iViewportMaxHeight);
 	  	
 
@@ -21580,6 +21599,7 @@ if (fDifferenceInXPos!=0) {
 				}
 				myCanvasTint.style.opacity=fCurrCanvasTintOpacity;
 
+
 /*					
 				//removed by Mike, 20261020
 				//let the animations finish;
@@ -21813,7 +21833,8 @@ if (fDifferenceInXPos!=0) {
 				updateArrayActorsViewport();
 				
 				//added by Mike, 20261128
-				/*TODO: -reverify: this
+				var divBackgroundCanvas = document.getElementById("divBackgroundCanvasId");
+				
 				//----------------------
 				if (bIsBrightening) {
 					fCurrBgImageOpacity+=0.01;
@@ -21829,10 +21850,10 @@ if (fDifferenceInXPos!=0) {
 					}
 				}
 				//alert(fCurrBgImageOpacity);
-				myCanvas.style.opacity=fCurrBgImageOpacity;
+				divBackgroundCanvas.style.opacity=fCurrBgImageOpacity;
+				
+				updateStarCrowd();
 				//----------------------
-				*/
-
 
 				//added by Mike, 20251115
 				for (iCurrSnowEffectCount=0; iCurrSnowEffectCount<iCurrSnowEffectCountMax; iCurrSnowEffectCount++) {
@@ -26699,6 +26720,30 @@ function initTouchInput() {
     return true;
   }  
 
+  function updateStarCrowd() {
+    //TODO: -reverify use of pattern;
+	return;
+	
+	for (iCount=0; iCount<iCurrStarCrowdImageCountMax; iCount++) {
+			var starCrowdImage = document.getElementById("starCrowdImageId"+iCount);
+
+			//if (iCount==0) {
+				if (iStarCrowdAnimationDelayCount==iStarCrowdAnimationDelayCountMax) {
+					iStarCrowdAnimationCount=(iStarCrowdAnimationCount+1)%iStarCrowdAnimationCountMax;//5; //last hidden
+					iStarCrowdAnimationDelayCount=0;
+				}
+				else {
+					iStarCrowdAnimationDelayCount++;
+				}
+			//}
+
+			if (Math.floor(Math.random()*500)==0) {
+				starCrowdImage.style.objectPosition = "-" + iImageFrameWidthDefault*iStarCrowdAnimationCount + "px -" + 0 + "px";
+			}
+	 }
+  }
+
+
   //added by Mike, 20261128
   function initBgTileMapCrowd() {
 	return; 
@@ -26787,10 +26832,10 @@ function initTouchInput() {
 */
 	var iCurrStarCrowdImageCount=0;
 
-	const iCurrStarCrowdImageCountMaxRow=8;
-	const iCurrStarCrowdImageCountMaxColumn=1;//2; //lags with 2 columns
+	const iCurrStarCrowdImageCountMaxRow=4;//8;
+	const iCurrStarCrowdImageCountMaxColumn=2;//2; //lags with 2 columns
 
-	const iCurrStarCrowdImageCountMax=iCurrStarCrowdImageCountMaxRow*iCurrStarCrowdImageCountMaxColumn*2;
+	//iCurrStarCrowdImageCountMax=iCurrStarCrowdImageCountMaxRow*iCurrStarCrowdImageCountMaxColumn*2;
 
 	//iCurrBgTileImageColumn=0;
 	//iCurrBgTileImageRow=0;
@@ -26807,9 +26852,9 @@ function initTouchInput() {
 			
 			//alert(iCurrStarCrowdImageCount);
 			
-			starCrowdImage.style.left=(0-iStageOffsetX-(iColumn+1)*(iImageFrameWidthBgTile/2))+"px";
+			starCrowdImage.style.left=(0-iStageOffsetX-iImageFrameWidthBgTile*0.8-(iColumn)*(iImageFrameWidthBgTile*0.75))+"px";
 			
-			starCrowdImage.style.top=(0-iStarCrowdImageOffsetY+iRow*(iImageFrameHeightBgTile/2))+"px";
+			starCrowdImage.style.top=(0-iStarCrowdImageOffsetY+iRow*(iImageFrameHeightBgTile))+"px";
 
 			arrayActors[iArrayActorsCount]=starCrowdImage;	
 			arrayActors[iArrayActorsCount].style.zIndex=iZIndexDefault;//iZIndexDefault;//+iArrayActorsCount;
@@ -26829,9 +26874,9 @@ function initTouchInput() {
 			var starCrowdImage = document.getElementById("starCrowdImageId"+iCurrStarCrowdImageCount);
 			starCrowdImage.style.visibility="visible";
 
-			starCrowdImage.style.left=(0-iStageOffsetX+640+(iColumn)*(iImageFrameWidthBgTile/2))+"px";//-iImageFrameWidthDefault)+"px";
+			starCrowdImage.style.left=(0-iStageOffsetX+640+iColumn*iImageFrameWidthBgTile/2+(iColumn)*(iImageFrameWidthBgTile/4))+"px";//-iImageFrameWidthDefault)+"px";
 			
-			starCrowdImage.style.top=(0-iStarCrowdImageOffsetY+iRow*(iImageFrameHeightBgTile/2))+"px";
+			starCrowdImage.style.top=(0-iStarCrowdImageOffsetY+iRow*(iImageFrameHeightBgTile))+"px";
 			
 			arrayActors[iArrayActorsCount]=starCrowdImage;	
 			arrayActors[iArrayActorsCount].style.zIndex=iZIndexDefault;//iZIndexDefault;//+iArrayActorsCount;
@@ -26845,7 +26890,7 @@ function initTouchInput() {
 		}
 	 }
 	 
-	 var iColumnMax=10;//iCurrStarCrowdImageCountMaxRow+1;
+	 var iColumnMax=4;//iCurrStarCrowdImageCountMaxRow+1;
 	 
 	 //TOP SIDE
 	for (iColumn=0; iColumn<iColumnMax; iColumn++) {
@@ -26853,9 +26898,9 @@ function initTouchInput() {
 			var starCrowdImage = document.getElementById("starCrowdImageId"+iCurrStarCrowdImageCount);
 			starCrowdImage.style.visibility="visible";
 
-			starCrowdImage.style.left=(0-iStageOffsetX+(iColumn)*(iImageFrameWidthBgTile/2))+"px";//-iImageFrameWidthDefault)+"px";
+			starCrowdImage.style.left=(0-iStageOffsetX+(iColumn+0.6)*(iImageFrameWidthBgTile))+"px";//-iImageFrameWidthDefault)+"px";
 			
-			starCrowdImage.style.top=(0-iStarCrowdImageOffsetY-0)+"px";
+			starCrowdImage.style.top=(0-iStarCrowdImageOffsetY-iImageFrameHeightBgTile/2)+"px";
 			
 			arrayActors[iArrayActorsCount]=starCrowdImage;	
 			arrayActors[iArrayActorsCount].style.zIndex=iZIndexDefault;//iZIndexDefault;//+iArrayActorsCount;
@@ -26868,6 +26913,8 @@ function initTouchInput() {
 			iCurrStarCrowdImageCount++;
 		//}
 	 }
+	 
+	 iCurrStarCrowdImageCountMax=iCurrStarCrowdImageCount;
   }
 
   
@@ -27476,51 +27523,51 @@ opting to put assets folder in "html_application" folder instead
 		<img id="starImageId3" class="ImageStar" src="assets/images/stars.png?lastmod=20261127T1149">
 		<img id="starImageId4" class="ImageStar" src="assets/images/stars.png?lastmod=20261127T1149">
 
-		<img id="starCrowdImageId0" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId1" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId2" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId3" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId4" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId5" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId6" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId7" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId8" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId9" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId0" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId1" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId2" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId3" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId4" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId5" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId6" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId7" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId8" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId9" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
 
-		<img id="starCrowdImageId10" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId11" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId12" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId13" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId14" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId15" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId16" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId17" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId18" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId19" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId10" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId11" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId12" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId13" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId14" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId15" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId16" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId17" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId18" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId19" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
 
 
 
-		<img id="starCrowdImageId20" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId21" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId22" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId23" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId24" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId25" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId26" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId27" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId28" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId29" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId20" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId21" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId22" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId23" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId24" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId25" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId26" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId27" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId28" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId29" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
 
-		<img id="starCrowdImageId30" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId31" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId32" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId33" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId34" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId35" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId36" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId37" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId38" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
-		<img id="starCrowdImageId39" class="ImageStar" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId30" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId31" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId32" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId33" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId34" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId35" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId36" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId37" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId38" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
+		<img id="starCrowdImageId39" class="ImageStarCrowd" src="assets/images/starsCrowd.png?lastmod=20261127T1149">
 
 
 
