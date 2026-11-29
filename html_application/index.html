@@ -1517,6 +1517,7 @@ const CHALLENGER_TYPE_LIZARD_LIZARD_FIVE=5;
 
 //added by Mike, 20261117
 var bIsVersusMode=false;//true; //false; debug
+var b1PHasPressedNewGameOrContinueInVersusMode=false;
 
 //added by Mike, 20261106
 var optionBgColorDefault="rgb(77, 77, 77)";//"#4d4d4d";
@@ -15002,7 +15003,16 @@ if (fDifferenceInXPos!=0) {
 						//opponent AI attacks only if not being comboed;
 						//OR hero has exhausted his stamina
 						//if (iCurrHeroComboCount==0) {
-						if ((iCurrHeroComboCount==0) || (iCurrHeroMana<=0)) {
+						//edited by Mike, 20261129
+						//if ((iCurrHeroComboCount==0) || (iCurrHeroMana<=0)) {
+						//if ((iCurrOpponentMana>0) && ((iCurrHeroComboCount==0) || (iCurrHeroMana<=0))) {
+						
+						var bTemp=iCurrOpponentManaMax/2;
+						if (bIsVersusMode) {
+							bTemp=0;
+						}
+						
+						if ((iCurrOpponentMana>bTemp) && ((iCurrHeroComboCount==0) || (iCurrHeroMana<=0))) {
 							//added by Mike, 20261117
 							if (!bIsVersusMode) {
 
@@ -15022,6 +15032,7 @@ if (fDifferenceInXPos!=0) {
 								else if (iChallengerCount>=CHALLENGER_TYPE_LIZARD_WOLF_TWO) { //#2
 									inputArrayWraithMonsterWithIdCount[MONSTER_ATTACK_DELAY_MAX]=20;//25;//50;
 									
+									//edited by Mike, 20261129
 									if (iCurrOpponentComboCount>20) {
 										inputArrayWraithMonsterWithIdCount[MONSTER_ATTACK_DELAY_MAX]=40;
 									}
@@ -20621,7 +20632,7 @@ if (fDifferenceInXPos!=0) {
 				drawString(iImageFrameWidthDefault*1+iImageFrameWidthDefault*0,iImageFrameHeightDefault*2.25,"YOU WIN! TAKE THIS.");
 			
 				//due to use of executeHeroContinue(...) even without dying
-				drawStringComboString(iViewportMaxWidth/2+iImageFrameWidthDefault*4+iImageFrameWidthDefault*3,iImageFrameHeightDefault*1.15,"x"+(iCurrHeroDeathCount-5));
+				drawStringComboString(iViewportMaxWidth/2+iImageFrameWidthDefault*4+iImageFrameWidthDefault*3,iImageFrameHeightDefault*1.25,"x"+(iCurrHeroDeathCount-5));
 
 				drawStringComboString(iImageFrameWidthDefault*1+iImageFrameWidthDefault*0,iImageFrameHeightDefault*2.5+(iImageFrameHeightDefault*1.7)*0.75,"THE POWERSHIFT GLOVE");
 
@@ -23849,6 +23860,7 @@ alert("iXPos: "+iXPos);
 			
 			//iCurrHeroCoinCount=0; //removed by Mike, 20261127
 			iCurrOpponentCoinCount=0; //added by Mike, 20261114
+			iCurrHeroCoinCount=0; //added by Mike, 20261129
 			
 			//added by Mike, 20260801
 			fCurrViewportX=0;
@@ -24256,15 +24268,16 @@ alert("iXPos: "+iXPos);
 		if (processLeftClickStartScreens()) {
 			return;
 		}		
-
+		
+		//edited by Mike, 20261129
 		if (iCurrOpponentLife<=0) {
-			resetProjectile();
+			////resetProjectile();
 			return;
 		}
 
-		//added by Mike, 20261119; TODO: -reverify: this
+		//edited by Mike, 20261129; from 20261119; TODO: -reverify: this
 		if (iCurrHeroLife<=0) {
-			resetProjectile();
+			////resetProjectile();
 			return;
 		}
 		
@@ -24348,6 +24361,10 @@ alert("iXPos: "+iXPos);
 alert("iRow: "+iRow);
 alert("iColumn: "+iColumn);
 */			
+
+				
+			b1PHasPressedNewGameOrContinueInVersusMode=false; //added by Mike, 20261129
+
 			
 			//added by Mike, 20261120
 			if ((e.code==='ShiftLeft') || (e.code==='ShiftRight')) {
@@ -24363,12 +24380,10 @@ alert("iColumn: "+iColumn);
 			if ((e.code==='KeyJ') || (e.code==='NumpadEnter') || (e.code==='Enter')) {
 				//added by Mike, 20261125
 				if ((bIsActionKeyShiftPressed) && (bIsMissionDone)) {
-					//incorrect output
 					init();
 					bIsVersusMode=true;
 					executeHeroContinue(false);
 					bIsGameOver=false;
-
 					//location.reload();					
 					return;
 				}
@@ -24566,12 +24581,26 @@ alert("iColumn: "+iColumn);
 				//else if ((e.code==='KeyJ') || (e.code==='Enter')) {
 				else if ((e.code==='KeyJ') || (e.code==='Enter') || (e.code==='NumpadEnter')) {
 					//hasInitMapLocation=false; //removed by Mike, 20261111
-				
-					if (textNewGameDiv.style.backgroundColor===optionBgColorHover) {
-						executeHeroContinue(false);
+
+					if (bIsVersusMode) {
+						//if (e.code==='NumpadEnter') {
+							if (textNewGameDiv.style.backgroundColor===optionBgColorHover) {
+								executeHeroContinue(false);
+							}
+							else if (textContinueGameDiv.style.backgroundColor===optionBgColorHover) {
+								executeHeroContinue(true);	
+							}
+							
+							b1PHasPressedNewGameOrContinueInVersusMode=true;
+						//}
 					}
-					else if (textContinueGameDiv.style.backgroundColor===optionBgColorHover) {
-						executeHeroContinue(true);	
+					else {
+						if (textNewGameDiv.style.backgroundColor===optionBgColorHover) {
+							executeHeroContinue(false);
+						}
+						else if (textContinueGameDiv.style.backgroundColor===optionBgColorHover) {
+							executeHeroContinue(true);	
+						}
 					}
 
 /*					
@@ -24584,7 +24613,8 @@ alert("iColumn: "+iColumn);
 				
 				//added by Mike, 2026119
 				if (bIsVersusMode) {
-					bIsGameOver=false;
+					//removed by Mike, 20261129
+					//bIsGameOver=false;
 					
 					//added by Mike, 20261125
 					//return;
@@ -24794,16 +24824,41 @@ alert("iColumn: "+iColumn);
 			}
 			else {
 				if ((e.code==='KeyJ') || (e.code==='Enter')) {
-					processKeyDownKeyJ(e);
+					//edited by Mike, 20261129
+					//processKeyDownKeyJ(e);
+				
+					//alert(bIsGameOver);
 
+					if (b1PHasPressedNewGameOrContinueInVersusMode) {
+						processKeyDownKeyJ2P(e);
+					}
+					else {
+						processKeyDownKeyJ(e);
+					}
+						
+/*				
+					if (bIsGameOver) { //versus mode; game over
+					
+					alert ("DITO!!");
+					
+						processKeyDownKeyJ2P(e);
+					}
+					else {
+						processKeyDownKeyJ(e);
+					}
+*/					
 					e.preventDefault(); //added by Mike, 20261122
 				}
 				
 				if (e.code==='NumpadEnter') {
-					processKeyDownKeyJ2P();
+					processKeyDownKeyJ2P(e);
 
 					e.preventDefault(); //added by Mike, 20261122
 				}
+			}
+
+			if (bIsGameOver) { //versus mode; game over
+				bIsGameOver=false;
 			}
 
 
