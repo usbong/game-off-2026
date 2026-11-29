@@ -11,7 +11,7 @@
 ' @company: USBONG
 ' @author: SYSON, MICHAEL B.
 ' @date created: 20221214
-' @date updated: 20261128; from 20261127
+' @date updated: 20261129; from 20261128
 ' @website: www.usbong.ph
 '
 ' References: GitHub itch.io Game Off 2021, 2022, 2023, 2024, 2025
@@ -6311,6 +6311,12 @@ alert((iHeroLifeBarWidth*iLifeBarWidthTotalPoints)-((iCurrHeroLife/iCurrHeroLife
 
 		var howToPlayGuideImage = document.getElementById("howToPlayGuideImageId");
 		var howToPlayGuideImageFrame2 = document.getElementById("howToPlayGuideImageFrame2Id");
+
+
+		var howToPlay2PGuideImage = document.getElementById("howToPlay2PGuideImageId");
+		var howToPlay2PGuideImageFrame2 = document.getElementById("howToPlay2PGuideImageFrame2Id");
+
+
 		//var bossBattleBgImage = document.getElementById("bossBattleBgImageId");			
 		var bossBattleBgImageBeach = document.getElementById("bossBattleBgImageBeachId");
 
@@ -6443,6 +6449,11 @@ alert((iHeroLifeBarWidth*iLifeBarWidthTotalPoints)-((iCurrHeroLife/iCurrHeroLife
 		
 		howToPlayGuideImage.style.visibility="hidden";
 		howToPlayGuideImageFrame2.style.visibility="hidden";		
+
+		howToPlay2PGuideImage.style.visibility="hidden";
+		howToPlay2PGuideImageFrame2.style.visibility="hidden";		
+
+
 		////bossBattleBgImage.style.visibility="hidden";
 		bossBattleBgImageBeach.style.visibility="hidden";
 		bossBattleBgImageBeachPart2.style.visibility="hidden";
@@ -6555,9 +6566,9 @@ alert((iHeroLifeBarWidth*iLifeBarWidthTotalPoints)-((iCurrHeroLife/iCurrHeroLife
 		textMonsterDeathStatusDiv.style.visibility="hidden";
 
 		titleImage.style.visibility="hidden";
-		//edited by Mike, 20260625
-		//textEnterDiv.style.visibility="visible";
-		textEnterDiv.style.visibility="hidden";
+		//edited by Mike, 20261129; from 20260625
+		textEnterDiv.style.visibility="visible";
+		//textEnterDiv.style.visibility="hidden";
 		
 		textNewGameDiv.style.visibility="hidden";
 		textContinueGameDiv.style.visibility="hidden";
@@ -7033,9 +7044,9 @@ alert((iHeroLifeBarWidth*iLifeBarWidthTotalPoints)-((iCurrHeroLife/iCurrHeroLife
 		//alert ("textEnterDiv.style.left: "+textEnterDiv.style.left);
 		//alert ("textEnterDiv.style.top: "+textEnterDiv.style.top);
 		
-		//edited by Mike, 20260625
-		//textEnterDiv.style.visibility="visible";
-		textEnterDiv.style.visibility="hidden";
+		//edited by Mike, 20261129; from 20260625
+		textEnterDiv.style.visibility="visible";
+		//textEnterDiv.style.visibility="hidden";
 
 		iTransitionScale=1;
 		
@@ -19574,9 +19585,12 @@ if (fDifferenceInXPos!=0) {
 
 		//added by Mike, 20231122
 		var howToPlayGuideImage = document.getElementById("howToPlayGuideImageId");
-
 		//added by Mike, 20231129
 		var howToPlayGuideImageFrame2 = document.getElementById("howToPlayGuideImageFrame2Id");
+
+		//added by Mike, 20261129
+		var howToPlay2PGuideImage = document.getElementById("howToPlay2PGuideImageId");
+		var howToPlay2PGuideImageFrame2 = document.getElementById("howToPlay2PGuideImageFrame2Id");
 
 /*
 	var textScoreDiv = document.getElementById("textScoreDivId");
@@ -19740,34 +19754,63 @@ if (fDifferenceInXPos!=0) {
 			
 			if (!bHasViewedHowToPlayGuide) {
 				mouseInputImage.style.visibility="hidden";
-				howToPlayGuideImage.style.visibility = "visible";
 
-				if (iHowToPlayGuideImageFrame2DelayCount<iHowToPlayGuideImageFrame2DelayCountMax) {
-					iHowToPlayGuideImageFrame2DelayCount++;
-				}
-				else {
-					iHowToPlayGuideImageFrame2DelayCount=0;
+				if (!bIsVersusMode) {
+					howToPlayGuideImage.style.visibility = "visible";
 
-					if (howToPlayGuideImageFrame2.style.visibility == "visible") {
-						howToPlayGuideImageFrame2.style.visibility = "hidden";
+					if (iHowToPlayGuideImageFrame2DelayCount<iHowToPlayGuideImageFrame2DelayCountMax) {
+						iHowToPlayGuideImageFrame2DelayCount++;
 					}
 					else {
-						howToPlayGuideImageFrame2.style.visibility = "visible";
+						iHowToPlayGuideImageFrame2DelayCount=0;
+
+						if (howToPlayGuideImageFrame2.style.visibility == "visible") {
+							howToPlayGuideImageFrame2.style.visibility = "hidden";
+						}
+						else {
+							howToPlayGuideImageFrame2.style.visibility = "visible";
+						}
 					}
+					
+					var iHowToPlayGuideImageWidth = (howToPlayGuideImage.clientWidth);
+
+					var iHowToPlayGuideImageHeight = (howToPlayGuideImage.clientHeight);
+
+					howToPlayGuideImage.style.top = (iVerticalOffsetInnerScreen+0+iViewportMaxHeight/2 -iHowToPlayGuideImageHeight/2)+"px";
+
+					howToPlayGuideImage.style.left = 0+iHorizontalOffset+iViewportMaxWidth/2 -iHowToPlayGuideImageWidth/2 +"px";
+
+					//added by Mike, 20231129
+					howToPlayGuideImageFrame2.style.top = howToPlayGuideImage.style.top;
+					howToPlayGuideImageFrame2.style.left = howToPlayGuideImage.style.left;
 				}
-				
-				var iHowToPlayGuideImageWidth = (howToPlayGuideImage.clientWidth);
+				else {
+					howToPlay2PGuideImage.style.visibility = "visible";
 
-				var iHowToPlayGuideImageHeight = (howToPlayGuideImage.clientHeight);
+					if (iHowToPlayGuideImageFrame2DelayCount<iHowToPlayGuideImageFrame2DelayCountMax) {
+						iHowToPlayGuideImageFrame2DelayCount++;
+					}
+					else {
+						iHowToPlayGuideImageFrame2DelayCount=0;
 
-				howToPlayGuideImage.style.top = (iVerticalOffsetInnerScreen+0+iViewportMaxHeight/2 -iHowToPlayGuideImageHeight/2)+"px";
+						if (howToPlay2PGuideImageFrame2.style.visibility == "visible") {
+							howToPlay2PGuideImageFrame2.style.visibility = "hidden";
+						}
+						else {
+							howToPlay2PGuideImageFrame2.style.visibility = "visible";
+						}
+					}
+					
+					var iHowToPlay2PGuideImageWidth = (howToPlay2PGuideImage.clientWidth);
+					var iHowToPlay2PGuideImageHeight = (howToPlay2PGuideImage.clientHeight);
 
-				howToPlayGuideImage.style.left = 0+iHorizontalOffset+iViewportMaxWidth/2 -iHowToPlayGuideImageWidth/2 +"px";
+					howToPlay2PGuideImage.style.top = (iVerticalOffsetInnerScreen+0+iViewportMaxHeight/2 -iHowToPlayGuideImageHeight/2)+"px";
 
-				//added by Mike, 20231129
-				howToPlayGuideImageFrame2.style.top = howToPlayGuideImage.style.top;
+					howToPlay2PGuideImage.style.left = 0+iHorizontalOffset+iViewportMaxWidth/2 -iHowToPlayGuideImageWidth/2 +"px";
 
-				howToPlayGuideImageFrame2.style.left = howToPlayGuideImage.style.left;
+					howToPlay2PGuideImageFrame2.style.top = howToPlay2PGuideImage.style.top;
+					howToPlay2PGuideImageFrame2.style.left = howToPlay2PGuideImage.style.left;
+				}
 				
 				return;
 			}
@@ -19803,6 +19846,10 @@ if (fDifferenceInXPos!=0) {
 
 				howToPlayGuideImage.style.visibility = "hidden";
 				howToPlayGuideImageFrame2.style.visibility = "hidden";
+
+				howToPlay2PGuideImage.style.visibility = "hidden";
+				howToPlay2PGuideImageFrame2.style.visibility = "hidden";
+
 
 /*				
 				if (bIsHeroInTank) {
@@ -28085,9 +28132,11 @@ opting to put assets folder in "html_application" folder instead
 	<div id="divTransitionEffectId" class="myDivTransitionEffect"></div>
 
 		
-	<img id="howToPlayGuideImageId" class="ImageHowToPlayGuide" src="assets/images/gameOff2026HowToPlay.jpg">
-		
-	<img id="howToPlayGuideImageFrame2Id" class="ImageHowToPlayGuide" src="assets/images/gameOff2026HowToPlayFrame2.jpg">
+	<img id="howToPlayGuideImageId" class="ImageHowToPlayGuide" src="assets/images/gameOff2026HowToPlay.png">
+	<img id="howToPlayGuideImageFrame2Id" class="ImageHowToPlayGuide" src="assets/images/gameOff2026HowToPlayFrame2.png">
+
+	<img id="howToPlay2PGuideImageId" class="ImageHowToPlayGuide" src="assets/images/gameOff2026HowToPlay2P.png">
+	<img id="howToPlay2PGuideImageFrame2Id" class="ImageHowToPlayGuide" src="assets/images/gameOff2026HowToPlay2PFrame2.png">
 	
 	<!-- ImageTitle-->
 	<img id="titleImageId" class="ImageHowToPlayGuide" src="assets/images/gameOff2026TitleBG.png">
