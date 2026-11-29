@@ -79,6 +79,10 @@ https://github.com/usbong/game-off-2026/releases/tag/output
 
 20261128: Prototype#12. Noticeable lag when moving the viewport with a tile image of size `1024x640px` at 47.9KB. Lag also occurs when using `32x32px` at `5.58KB` multiplied by `26`, though by `16`, not yet.
 
+#### 7) 20261129; Prod ready. 
+
+Removed instant death when Opponent has used up his stamina and his bounding box intersects with P1's. The Opponent now only attacks if he has `>` half of his stamina left. Fixed P1 already lying down when the fight begins in versus mode after losing to Opponent and P1 selects NEW GAME or CONTINUE by auto-using P2's numpad enter's function when selecting any of these two options. 
+
 ## Related link
 
 1) https://philnits.org/
