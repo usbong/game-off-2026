@@ -2,6 +2,12 @@
 
 This is the GitHub repository of our entry for Game Off 2026 with the theme SHIFT.
 
+https://itch.io/jam/game-off-2026/rate/5462689
+
+[<img src="https://github.com/usbong/game-off-2026/blob/main/notes/gameOff2026TitleCoverPage.png" width="60%" height="60%">](https://itch.io/jam/game-off-2026/rate/5462689)
+
+[<img src="https://github.com/usbong/game-off-2026/blob/main/notes/gameOff2026TitleCoverPageHowTo.png" width="60%" height="60%">](https://itch.io/jam/game-off-2026/rate/5462689)
+
 ### ITCH.IO: PROTOTYPES
 
 #### 1) 20261102; https://masarapmabuhay.itch.io/game-off-2026-prototype1
