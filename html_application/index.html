@@ -11,7 +11,7 @@
 ' @company: USBONG
 ' @author: SYSON, MICHAEL B.
 ' @date created: 20221214
-' @date updated: 20261129; from 20261128
+' @date updated: 20261203; from 20261129
 ' @website: www.usbong.ph
 '
 ' References: GitHub itch.io Game Off 2021, 2022, 2023, 2024, 2025
@@ -1502,7 +1502,8 @@ var iInputDelayAtGameOverCount=0;
 var bIsGameOverVersusMode=false;
 
 var bIsLevelUp=false;
-const iInputDelayAtLeveledUpCountMax=100;
+//edited by Mike, 20261203
+const iInputDelayAtLeveledUpCountMax=50;//100;
 var iInputDelayAtLeveledUpCount=0;
 
 //added by Mike, 20261124
@@ -25242,6 +25243,10 @@ alert("iColumn: "+iColumn);
 
 					//note: screenY includes BROWSER address bar, et cetera;
 					var iYPos = event.pageY; //screenY;
+					
+					//added by Mike, 20261203
+					iXPos=iXPos/fInitialScale;
+					iYPos=iYPos/fInitialScale;
 
 					//alert(event.which);
 
@@ -25274,7 +25279,7 @@ alert("iColumn: "+iColumn);
 													
 							//alert("iXPos"+iXPos);
 													
-							if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseInt(textNewGameDiv.style.left),parseInt(textNewGameDiv.style.top),textNewGameDiv.clientWidth,textNewGameDiv.clientHeight)) {
+							if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseFloat(textNewGameDiv.style.left),parseFloat(textNewGameDiv.style.top),textNewGameDiv.clientWidth,textNewGameDiv.clientHeight)) {
 							
 								//executeHeroContinue(false);
 	
@@ -25283,7 +25288,7 @@ alert("iColumn: "+iColumn);
 	
 								return;
 							}
-							else if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseInt(textContinueGameDiv.style.left),parseInt(textContinueGameDiv.style.top),textContinueGameDiv.clientWidth,textContinueGameDiv.clientHeight)) {
+							else if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseFloat(textContinueGameDiv.style.left),parseFloat(textContinueGameDiv.style.top),textContinueGameDiv.clientWidth,textContinueGameDiv.clientHeight)) {
 							
 								//executeHeroContinue(true);
 
@@ -25317,7 +25322,7 @@ alert("iColumn: "+iColumn);
 							
 							//alert("iXPos"+iXPos);
 													
-							if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseInt(textLevelUpLifeDiv.style.left),parseInt(textLevelUpLifeDiv.style.top),textLevelUpLifeDiv.clientWidth,textLevelUpLifeDiv.clientHeight)) {
+							if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseFloat(textLevelUpLifeDiv.style.left),parseFloat(textLevelUpLifeDiv.style.top),textLevelUpLifeDiv.clientWidth,textLevelUpLifeDiv.clientHeight)) {
 							
 								//executeHeroContinue(false);
 								//executeHeroLeveledUp(HP_STAT_ID);
@@ -25328,7 +25333,7 @@ alert("iColumn: "+iColumn);
 							
 								return;
 							}
-							else if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseInt(textLevelUpStaminaDiv.style.left),parseInt(textLevelUpStaminaDiv.style.top),textLevelUpStaminaDiv.clientWidth,textLevelUpStaminaDiv.clientHeight)) {
+							else if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseFloat(textLevelUpStaminaDiv.style.left),parseFloat(textLevelUpStaminaDiv.style.top),textLevelUpStaminaDiv.clientWidth,textLevelUpStaminaDiv.clientHeight)) {
 							
 								//executeHeroContinue(true);
 								//executeHeroLeveledUp(STAMINA_STAT_ID);
@@ -25339,7 +25344,7 @@ alert("iColumn: "+iColumn);
 							
 								return;
 							}
-							else if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseInt(textLevelUpSpeedDiv.style.left),parseInt(textLevelUpSpeedDiv.style.top),textLevelUpSpeedDiv.clientWidth,textLevelUpSpeedDiv.clientHeight)) {
+							else if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseFloat(textLevelUpSpeedDiv.style.left),parseFloat(textLevelUpSpeedDiv.style.top),textLevelUpSpeedDiv.clientWidth,textLevelUpSpeedDiv.clientHeight)) {
 							
 								//executeHeroContinue(true);
 								//executeHeroLeveledUp(SPEED_STAT_ID);
@@ -25490,13 +25495,13 @@ document.body.addEventListener('gestureend', function (e) {
 							
 							//alert("iXPos"+iXPos);
 							
-							if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseInt(textNewGameDiv.style.left),parseInt(textNewGameDiv.style.top),textNewGameDiv.clientWidth,textNewGameDiv.clientHeight)) {
+							if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseFloat(textNewGameDiv.style.left),parseFloat(textNewGameDiv.style.top),textNewGameDiv.clientWidth,textNewGameDiv.clientHeight)) {
 							
 								executeHeroContinue(false);
 							
 								return;
 							}
-							else if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseInt(textContinueGameDiv.style.left),parseInt(textContinueGameDiv.style.top),textContinueGameDiv.clientWidth,textContinueGameDiv.clientHeight)) {
+							else if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseFloat(textContinueGameDiv.style.left),parseFloat(textContinueGameDiv.style.top),textContinueGameDiv.clientWidth,textContinueGameDiv.clientHeight)) {
 							
 								executeHeroContinue(true);
 							
@@ -25531,27 +25536,34 @@ document.body.addEventListener('gestureend', function (e) {
 							
 							//alert("iXPos"+iXPos);
 													
-							if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseInt(textLevelUpLifeDiv.style.left),parseInt(textLevelUpLifeDiv.style.top),textLevelUpLifeDiv.clientWidth,textLevelUpLifeDiv.clientHeight)) {
+							if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseFloat(textLevelUpLifeDiv.style.left),parseFloat(textLevelUpLifeDiv.style.top),textLevelUpLifeDiv.clientWidth,textLevelUpLifeDiv.clientHeight)) {
 							
 								//executeHeroContinue(false);
 								executeHeroLeveledUp(HP_STAT_ID);
 							
 								return;
 							}
-							else if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseInt(textLevelUpStaminaDiv.style.left),parseInt(textLevelUpStaminaDiv.style.top),textLevelUpStaminaDiv.clientWidth,textLevelUpStaminaDiv.clientHeight)) {
+							else if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseFloat(textLevelUpStaminaDiv.style.left),parseFloat(textLevelUpStaminaDiv.style.top),textLevelUpStaminaDiv.clientWidth,textLevelUpStaminaDiv.clientHeight)) {
 							
 								//executeHeroContinue(true);
 								executeHeroLeveledUp(STAMINA_STAT_ID);
 							
 								return;
 							}
-							else if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseInt(textLevelUpSpeedDiv.style.left),parseInt(textLevelUpSpeedDiv.style.top),textLevelUpSpeedDiv.clientWidth,textLevelUpSpeedDiv.clientHeight)) {
+							else if (isPointsOfRectIntersectingPointsOfRectDoor(iXPos,iYPos, parseFloat(textLevelUpSpeedDiv.style.left),parseFloat(textLevelUpSpeedDiv.style.top),textLevelUpSpeedDiv.clientWidth,textLevelUpSpeedDiv.clientHeight)) {
 							
 								//executeHeroContinue(true);
 								executeHeroLeveledUp(SPEED_STAT_ID);
 							
 								return;
 							}
+							
+							return;
+						}
+						//added by Mike, 20261203
+						else if (bIsNextChallenger) {
+							bIsNextChallenger=false;
+							executeHeroContinue(true);
 							
 							return;
 						}
